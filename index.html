@@ -5,10 +5,10 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 	<meta name="theme-color" content="#123f37">
-	<meta name="description" content="Recreate your passwords locally. No account, no server, no stored passwords.">
+	<meta name="description" content="Recreate your passwords locally without storing them.">
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-status-bar-style" content="default">
-	<title>PwPal — your passwords, recreated</title>
+	<title>PwPal</title>
 	<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="icons/icon-192.png">
 	<link rel="manifest" href="manifest.webmanifest">
@@ -21,7 +21,7 @@
 		<header class="app-header">
 			<a class="brand" href="./" aria-label="PwPal home">
 				<img src="icons/icon.svg" width="44" height="44" alt="">
-				<h1>PwPal<span>Your passwords, recreated.</span></h1>
+				<h1>PwPal</h1>
 			</a>
 			<div class="header-actions">
 				<button class="secondary-btn" id="install_btn" type="button" hidden>Install</button>
@@ -32,10 +32,7 @@
 		</header>
 
 		<section class="master-panel" aria-labelledby="master_title">
-			<p class="eyebrow">Less to remember. Nothing to store.</p>
-			<h2 id="master_title">One secret.<br> Every password.</h2>
-			<p class="intro">The same master password and provider settings recreate the same password. Right here, on your device.</p>
-			<label for="master_password_input">Master password</label>
+			<label id="master_title" for="master_password_input">Master password</label>
 			<div class="password-field">
 				<input id="master_password_input" type="password" name="password" required
 					autocomplete="off" autocapitalize="off" spellcheck="false"
@@ -48,10 +45,7 @@
 
 		<section class="providers" aria-labelledby="providers_title">
 			<div class="sources-header">
-				<div>
-					<p class="eyebrow">Your providers</p>
-					<h2 id="providers_title">Ready when you are <span id="sources_count" class="count">0</span></h2>
-				</div>
+				<h2 id="providers_title">Providers <span id="sources_count" class="count">0</span></h2>
 				<button class="primary-btn" id="new_entry_btn" type="button">+ Add provider</button>
 			</div>
 			<label class="visually-hidden" for="sources_filter_input">Find a provider</label>
@@ -62,19 +56,16 @@
 
 		<p id="status_message" class="status-message" role="status" aria-live="polite" aria-atomic="true"></p>
 		<footer>
-			<p><span class="local-dot" aria-hidden="true"></span><span id="offline_status">Local only</span> · No accounts. No server.</p>
+			<p><span class="local-dot" aria-hidden="true"></span><span id="offline_status">Local only</span></p>
 			<p>Only provider names and rules are saved in this browser. Export them for a backup.</p>
-			<p class="install-hint">Install from your browser menu. On iPhone: Share → Add to Home Screen.</p>
+			<p class="install-hint">Install from your browser menu. On iPhone, tap Share, then Add to Home Screen.</p>
 		</footer>
-		<noscript><p class="status-message error">JavaScript is needed to generate passwords on your device.</p></noscript>
+		<noscript><p class="status-message error">JavaScript is required to generate passwords.</p></noscript>
 	</main>
 
 	<dialog id="new_entry_dialog" aria-labelledby="dialog_title">
 		<form id="source_form">
-			<div>
-				<p class="eyebrow">Provider settings</p>
-				<h2 id="dialog_title">Add provider</h2>
-			</div>
+			<h2 id="dialog_title">Add provider</h2>
 			<label for="service_name">
 				Provider name
 				<input type="text" name="service_name" id="service_name" required
@@ -92,7 +83,7 @@
 					Append characters
 					<input type="text" name="extra_characters" id="extra_characters" placeholder="e.g. !9"
 						autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="suffix_hint">
-					<span class="field-hint" id="suffix_hint">Added after the base password, increasing its total length.</span>
+					<span class="field-hint" id="suffix_hint">Added to the end of the base password.</span>
 				</label>
 				<div class="replacement-fields">
 					<label for="replace_from">
@@ -106,7 +97,7 @@
 							autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="replacement_hint">
 					</label>
 				</div>
-				<p class="field-hint" id="replacement_hint">Paired by position: +/= → -_!. Use equal character counts and no repeats in Replace symbols. Replaces every match in the base password in one pass, before appending. Rules are saved as plain text, not secrets.</p>
+				<p class="field-hint" id="replacement_hint">Matched by position (for example, +/= to -_!). Both fields need the same length, with no repeated characters in Replace symbols. Replacements run before appending characters. Rules are saved as plain text.</p>
 			</fieldset>
 			<p id="dialog_status" class="field-hint error" role="alert" hidden></p>
 			<div class="form-actions">

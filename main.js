@@ -48,8 +48,8 @@ function RenderSourcesList() {
 	}).join("");
 	sources_count.textContent = sources.length;
 	sources_container.innerHTML = sources_html || `<div class="empty-state">
-		<h3>${sources.length ? "No matching providers" : "Your next password starts here"}</h3>
-		<p>${sources.length ? "Try a different search." : "Add a provider, then tap Copy to recreate its password."}</p>
+		<h3>${sources.length ? "No matching providers" : "No providers yet"}</h3>
+		<p>${sources.length ? "Try a different search." : "Add a provider to generate and copy its password."}</p>
 	</div>`;
 }
 

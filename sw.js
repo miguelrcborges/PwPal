@@ -1,4 +1,4 @@
-const CACHE_NAME = "pwpal-v3";
+const CACHE_NAME = "pwpal-v4";
 const APP_SHELL = [
 	"./",
 	"./index.html",
